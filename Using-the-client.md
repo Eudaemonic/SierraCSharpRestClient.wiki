@@ -9,7 +9,13 @@ _patron = new PatronApi(new SierraRestClient(BaseUrl, Token));
 
 If you don't have the bearer token - this will always get a fresh token but it does mean you have two requests for every call:
 
-_patron = new PatronsApi(new SierraRestClient(baseUrl, clientKey, clientSecret)));
+        private readonly IStronglyTypedPatronApi _patron;
+        private const string BaseUrl = @"https://{domain}/iii/sierra-api/v5/";
+        private const string ClientKey = @"{Client Key}";
+        private const string ClientSecret = @"{client secret}";
+
+
+      _patron = new PatronsApi(new SierraRestClient(baseUrl, clientKey, clientSecret)));
 
     public SierraRestClient(string baseUrl, string accessToken)
     {
